@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign and Log</title>
+
+  <link rel="stylesheet" href="/static/css/signandlog.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="top-nav">
+    <div class="top-nav-group">
+      <a href="/">Home</a>
+      <a href="/contact">Contact Us</a>
+    </div>
+    <a href="#privacy" class="privacy-link">Privacy Policy</a>
+  </div>
+
+  <div class="container">
+
+    <div class="logo">
+      <img src="/static/img/logo.png" alt="logo">
+    </div>
+
+    <div class="text">
+      <h1>Welcome to Your Bridgely Portal</h1>
+    </div>
+
+    <div class="wrapper">
+
+      <div class="navbar">
+        <button class="tab active" id="loginTab">Login</button>
+        <button class="tab" id="signupTab">Sign Up</button>
+      </div>
+
+      <div class="form-wrapper">
+
+        <!-- LOGIN -->
+        <form id="loginForm" class="form active" method="POST">
+
+          <input type="email" placeholder="Email or Username" required name="email">
+          <input type="password" placeholder="Password" required name="password">
+
+          <div class="form-footer">
+            <label class="checkbox-field">
+              <input type="checkbox" name="remember">
+              <span>Remember my password</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <div class="form-spacer"></div>
+
+          <button type="submit" name="action" value="login">
+            Login
+          </button>
+
+        </form>
+
+        <!-- SIGNUP -->
+        <form id="signupForm" class="form" method="POST">
+
+          <input type="text" placeholder="Username" required name="username">
+          <input type="email" placeholder="Email" required name="email">
+          <input type="password" placeholder="Password" required name="password">
+
+          <button type="submit" name="action" value="register">
+            Sign Up
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FLASH MESSAGES -->
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}
+        <div class="flash-message">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+</body>
+
+<script src="/static/javascript/singandlog.js"></script>
+
+</html>
